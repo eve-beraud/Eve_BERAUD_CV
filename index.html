@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Eve Béraud — Eve's Journey CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold:       #E8A000;
+    --navy:       #240085;
+    --navy-light: #5B4FC8;
+    --navy-dark:  #1A0F5E;
+    --bg:         #F2F1F9;
+    --white:      #FFFFFF;
+    --text:       #1A0F5E;
+    --muted:      #7B78A8;
+    --border:     #DDD9F0;
+
+    /* section type colours */
+    --c-edu:  #240085;
+    --c-proj: #7C3AED;
+    --c-assoc:#D63184;
+    --c-skill:#059669;
+    --c-work: #C8102E;
+    --c-up:   #E8A000;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-thumb { background: #24008544; border-radius: 3px; }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 10% 30%, rgba(36,0,133,0.06) 0%, transparent 55%),
+      radial-gradient(circle at 90% 70%, rgba(232,160,0,0.05) 0%, transparent 55%),
+      url("data:image/svg+xml,%3Csvg width='50' height='50' viewBox='0 0 50 50' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='50' height='50' fill='none'/%3E%3Cpath d='M50 0L0 0 0 50' stroke='%23240085' stroke-width='0.4' fill='none' stroke-opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 36px 24px 48px;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 28px;
+    gap: 20px;
+    animation: fadeDown 0.7s ease both;
+  }
+  .header-eyebrow {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .header-name {
+    font-family: Georgia, 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 54px);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .header-contact {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .header-contact span.dot { color: var(--gold); }
+  .header-badge {
+    background: var(--navy);
+    color: white;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 50px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .header-badge-sub {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 5px;
+    text-align: right;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── MAP ─── */
+  .map-wrap {
+    position: relative;
+    background: linear-gradient(135deg, #ECEAF8 0%, #F5F3FF 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    height: 270px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .map-label {
+    position: absolute;
+    top: 14px;
+    left: 18px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.25em;
+    color: var(--navy);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: Georgia, serif;
+  }
+  .map-label span { color: var(--muted); font-weight: 400; letter-spacing: 0.1em; font-family: Arial, sans-serif; }
+  .map-compass {
+    position: absolute;
+    bottom: 12px;
+    right: 16px;
+    font-size: 26px;
+    opacity: 0.15;
+    z-index: 5;
+    user-select: none;
+  }
+  .map-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+  }
+
+  /* ─── CITY NODES ─── */
+  .city-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    cursor: pointer;
+  }
+  .node-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid;
+    pointer-events: none;
+    animation: pulse-ring 2.2s ease-out infinite;
+    opacity: 0;
+  }
+  .city-node.active .node-ring { opacity: 1; }
+  .node-dot {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    border: 3px solid;
+    background: white;
+    transition: all 0.25s cubic-bezier(.34,1.56,.64,1);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    position: relative;
+  }
+  .city-node.active .node-dot,
+  .city-node:hover .node-dot {
+    transform: scale(1.15);
+    color: white !important;
+  }
+  .node-index {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 9px;
+    font-weight: 900;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .node-label {
+    position: absolute;
+    top: 54px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .node-city-name {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-family: Georgia, serif;
+  }
+  .node-year {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  /* ─── TABS ─── */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.7s 0.2s ease both;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 9px 6px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 2px solid;
+    background: white;
+    transition: all 0.2s ease;
+  }
+  .tab-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+  /* ─── CONTENT GRID ─── */
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+    animation: fadeUp 0.7s 0.3s ease both;
+    align-items: start;
+  }
+
+  /* ─── DETAIL CARD ─── */
+  .detail-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 30px rgba(36,0,133,0.08);
+    border: 1.5px solid var(--border);
+    animation: slideUp 0.35s cubic-bezier(.16,1,.3,1) both;
+  }
+  .detail-header {
+    padding: 22px 28px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .detail-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    width: 100%;
+  }
+  .detail-emoji { font-size: 38px; line-height: 1; }
+  .detail-city {
+    font-family: Georgia, 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    line-height: 1;
+  }
+  .detail-subtitle { font-size: 12px; opacity: 0.85; margin-top: 3px; font-weight: 500; }
+  .detail-year { font-size: 12px; font-weight: 700; opacity: 0.75; text-align: right; margin-left: auto; }
+  .detail-citation {
+    width: 100%;
+    font-style: italic;
+    font-size: 14.5px;
+    line-height: 1.65;
+    padding: 11px 16px;
+    border-left: 3px solid;
+    border-radius: 0 8px 8px 0;
+    margin-top: 6px;
+    font-family: Georgia, serif;
+    background: rgba(255,255,255,0.18);
+  }
+
+  /* ─── DETAIL BODY ─── */
+  .detail-body {
+    padding: 22px 28px 28px;
+    display: grid;
+    gap: 18px;
+  }
+
+  /* Section row: content LEFT, date bubble RIGHT */
+  .section-block {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    align-items: start;
+  }
+  .section-content {}
+  .date-bubble-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding-top: 2px;
+    min-width: 82px;
+  }
+  .date-bubble {
+    font-size: 9px;
+    font-weight: 700;
+    text-align: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    line-height: 1.4;
+    border: 1.5px solid;
+    max-width: 90px;
+    word-break: break-word;
+    white-space: normal;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .section-type-badge {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    font-family: Georgia, serif;
+    text-decoration: none !important;
+  }
+  .section-badge {
+    margin-left: auto;
+    font-size: 10px;
+    background: #F3F4F6;
+    color: var(--muted);
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .section-items { list-style: none; display: grid; gap: 5px; }
+  .section-items li {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 12.5px;
+    color: #3B3870;
+    line-height: 1.5;
+  }
+  .section-items li .bullet { flex-shrink: 0; margin-top: 3px; font-size: 10px; }
+
+  .section-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    border: 1px solid;
+  }
+
+  /* Upcoming dashed banner */
+  .upcoming-banner {
+    margin-top: 12px;
+    padding: 12px;
+    border: 2px dashed var(--gold);
+    border-radius: 12px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar { display: grid; gap: 16px; align-content: start; }
+  .sidebar-card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(36,0,133,0.05);
+  }
+  .sidebar-title {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.28em;
+    color: var(--navy);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    font-family: Georgia, serif;
+  }
+
+  /* Language bars — all navy tones */
+  .lang-row { margin-bottom: 10px; }
+  .lang-row:last-child { margin-bottom: 0; }
+  .lang-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+  .lang-name { font-weight: 700; color: var(--navy); }
+  .lang-level { color: var(--navy-light); font-size: 10px; }
+  .lang-bar-bg { height: 5px; background: #EAE8F5; border-radius: 3px; overflow: hidden; }
+  .lang-bar-fill { height: 100%; border-radius: 3px; background: var(--navy); transition: width 1s cubic-bezier(.34,1,.64,1); }
+
+  /* Interest / quality tags */
+  .interest-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .interest-tag {
+    font-size: 10px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-weight: 600;
+    border: 1px solid;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-ring {
+    0%   { transform: translate(-50%,-50%) scale(0.9); opacity: 0.7; }
+    70%  { transform: translate(-50%,-50%) scale(1.5); opacity: 0; }
+    100% { transform: translate(-50%,-50%) scale(1.5); opacity: 0; }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.45; }
+  }
+
+  @media (max-width: 900px) {
+    .content-grid { grid-template-columns: 1fr; }
+    header { flex-direction: column; align-items: flex-start; }
+    .map-wrap { height: 200px; }
+  }
+  @media (max-width: 600px) {
+    .section-block { grid-template-columns: 1fr; }
+    .date-bubble-col { align-items: flex-start; flex-direction: row; margin-top: 4px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-left">
+      <div class="header-eyebrow">Curriculum Vitae</div>
+      <div class="header-name">Eve Béraud</div>
+      <div class="header-contact">
+        <span>eve.beraud@essec.edu</span>
+        <span class="dot">·</span>
+        <span>+33 7 66 26 37 79</span>
+        <span class="dot">·</span>
+        <span>linkedin.com/in/eve-béraud</span>
+      </div>
+    </div>
+    <div>
+      <div class="header-badge">ESCP MSc Marketing &amp; Digital Media</div>
+      <div class="header-badge-sub">Applicant · Madrid Campus 2026-2027</div>
+    </div>
+  </header>
+
+  <!-- MAP -->
+  <div class="map-wrap" id="mapWrap">
+    <div class="map-label">
+      EVE'S JOURNEY
+      <span>── Completed &nbsp;&nbsp;- - - Upcoming</span>
+    </div>
+    <div class="map-compass">🧭</div>
+
+    <svg class="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="pg" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%"   stop-color="#240085" stop-opacity="0.75"/>
+          <stop offset="35%"  stop-color="#C8102E" stop-opacity="0.6"/>
+          <stop offset="60%"  stop-color="#5B4FC8" stop-opacity="0.7"/>
+          <stop offset="80%"  stop-color="#E8A000" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="#240085" stop-opacity="0.5"/>
+        </linearGradient>
+      </defs>
+      <!-- Solid path: Cergy → Rabat → Barcelona → Paris -->
+      <path d="M 8,52 C 14,58 18,72 26,72 C 34,72 40,54 48,46 C 54,40 60,38 68,42"
+            fill="none" stroke="url(#pg)" stroke-width="0.85" stroke-linecap="round"/>
+      <!-- Dashed: Paris → Madrid → ? -->
+      <path d="M 68,42 C 76,46 80,56 86,58 C 90,60 94,55 97,50"
+            fill="none" stroke="#5B4FC8" stroke-width="0.85"
+            stroke-dasharray="2.2,2.0" stroke-linecap="round" opacity="0.65"/>
+      <circle cx="16" cy="63" r="0.55" fill="#C8102E" opacity="0.4"/>
+      <circle cx="36" cy="56" r="0.55" fill="#5B4FC8" opacity="0.4"/>
+      <circle cx="57" cy="42" r="0.55" fill="#E8A000" opacity="0.4"/>
+      <circle cx="77" cy="50" r="0.55" fill="#5B4FC8" opacity="0.4"/>
+    </svg>
+
+    <div id="cityNodes"></div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs" id="tabs"></div>
+
+  <!-- CONTENT -->
+  <div class="content-grid">
+    <div id="detailPanel"></div>
+
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-title">Languages</div>
+        <div id="langBars"></div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-title">Interests &amp; Qualities</div>
+        <div class="interest-tags" id="interestTags"></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    Eve BERAUD &nbsp;✦&nbsp; MSc Marketing &amp; Digital Media — ESCP Madrid Candidate
+  </footer>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════
+
+// node colours: [borderColor, accentBadgeColor]
+const stops = [
+  {
+    id: 'cergy',
+    city: 'CERGY', country: 'France', subtitle: 'The Foundation',
+    emoji: '📚',
+    nodeColor: '#240085',   // same as before
+    accentColor: '#E8A000',
+    year: '2022–2026',
+    pos: { x: 8, y: 52 },
+    citation: 'I understood what I love most: not the individual output, but the process of building something with a team, challenging each other, and arriving somewhere none of us could have reached alone.',
+    sections: [
+      {
+        type: 'education',
+        title: 'ESSEC Business School — Global BBA',
+        date: 'Sept. 2022\n– 2026',
+        items: [
+          "Bachelor in Business Administration",
+          "Dean's List — Top 10% of the cohort; GPA: 4.0/4.0",
+          "One year of inter-campus mobility at ESSEC Rabat — 2024",
+          "Sustainability Transition Chair during M1 — 2026",
+          "Dissertation: How can sustainable packaging in the skincare industry influence consumer purchase intention?",
+          "Core subjects: Marketing, Entrepreneurship, Economics, Business Law, Financial Accounting, Responsible Management"
+        ]
+      },
+      {
+        type: 'project',
+        title: 'Le Petit Marseillais — Marketing Audit & Launch Strategy',
+        date: 'Sept. 2022\n– Mai 2023',
+        items: [
+          "Conducted a full competitiveness audit of Le Petit Marseillais, benchmarking brand positioning and identifying untapped market opportunities",
+          "Designed an innovative new product concept, supported by a strategic consumer and competitive analysis",
+          "Built concrete go-to-market recommendations covering strategy through full marketing mix execution"
+        ]
+      },
+      {
+        type: 'association',
+        title: 'Associations',
+        date: null,
+        items: [
+          "HeForShe ESSEC — Events team & protection against SSV during parties",
+          "Scool&Co ESSEC — Communications and academic tutoring"
+        ]
+      },
+      {
+        type: 'skills',
+        title: 'Skills & Certifications',
+        date: null,
+        tags: ['Excel (Harvard Certification)', 'Climate Fresco', 'PSC 1 Citizen Safety', 'HTML/CSS (Le Wagon)']
+      }
+    ]
+  },
+  {
+    id: 'rabat',
+    city: 'RABAT', country: 'Morocco', subtitle: 'The Global Mindset',
+    emoji: '🌙',
+    nodeColor: '#C8102E',   // RED bubble
+    accentColor: '#E8A000',
+    year: '2024',
+    pos: { x: 26, y: 72 },
+    citation: 'I learned to approach differences with curiosity rather than assumptions. The most valuable lessons often come from simply observing and listening.',
+    sections: [
+      {
+        type: 'education',
+        title: 'ESSEC — Inter-Campus Mobility',
+        date: 'Jan.\n– Déc. 2024',
+        items: [
+          "Full academic year at ESSEC Rabat campus",
+          "Immersion in North African business environment",
+          "Cultural adaptability & cross-cultural communication",
+          "Learning Darija (Moroccan Arabic) — Beginner level"
+        ]
+      },
+      {
+        type: 'work',
+        title: 'HeForShe — Head of Communications',
+        date: 'Jan.\n– Déc. 2024',
+        items: [
+          "Led a team of ~10, overseeing editorial calendar & content strategy",
+          "Multi-channel communication strategies to promote events",
+          "Produced social media visuals with Canva"
+        ]
+      },
+      {
+        type: 'project',
+        title: 'Nectarome — Responsible Marketing Strategy',
+        date: null,
+        items: [
+          "Conducted on-site factory visits in Marrakech to map supply chain and sourcing practices",
+          "Developed an eco-responsible bulk-format amenity concept targeting luxury hotels (Royal Mansour, Amanjena)",
+          "Quantified environmental impact: up to 100 tonnes of plastic waste saved annually per 200-room hotel",
+          "Pitched strategic recommendations directly to Nectarome's Marketing Director"
+        ]
+      },
+      {
+        type: 'skills',
+        title: 'Skills',
+        date: null,
+        tags: ['Canva', 'Diversity Mural', 'Intercultural awareness', 'Project Management', 'Team Leadership']
+      }
+    ]
+  },
+  {
+    id: 'barcelona',
+    city: 'BARCELONE', country: 'Spain', subtitle: 'The Creative Innovation',
+    emoji: '🪭',
+    nodeColor: '#5B4FC8',   // same (navy-light)
+    accentColor: '#E8A000',
+    year: 'Jan.–Juin 2025',
+    pos: { x: 48, y: 46 },
+    citation: 'It also taught me how to work efficiently within multicultural teams.',
+    sections: [
+      {
+        type: 'education',
+        title: 'ESCI — UPF (Pompeu Fabra University)',
+        date: 'Jan.\n– Juin 2025',
+        items: [
+          "Semester Exchange Program in Barcelona — 6 months",
+          "Courses: Sustainable Management, Commercial Innovation, Corporate Social Responsibility, Consumer Behavior, UI/UX"
+        ]
+      },
+      {
+        type: 'project',
+        title: 'Pulse — Figma Running Application',
+        date: null,
+        items: [
+          "Designed an AI-powered running app from concept to interactive prototype, covering user flow, app architecture & UI style guide",
+          "Conducted buyer persona analysis and competitive benchmarking against Nike Run Club and Adidas Running",
+          "Built a full Figma prototype featuring adaptive training plans, real-time coaching and progress tracking screens"
+        ]
+      },
+      {
+        type: 'project',
+        title: 'RUNauda — Charity Run for Familia Hetauda',
+        date: null,
+        items: [
+          "Conceptualised a charity 5K run in Barcelona in partnership with Prime Time running club to raise funds for children with disabilities in Nepal",
+          "Organised end-to-end event logistics: promotional materials, GoFundMe donation platform, and runner registration flow",
+          "Mobilised 30 participants — Awarded Favourite Project of the cohort"
+        ]
+      },
+      {
+        type: 'skills',
+        title: 'Skills',
+        date: null,
+        tags: ['Figma', 'UI/UX Design', 'Prototyping', 'Consumer Behavior', 'Design Thinking']
+      }
+    ]
+  },
+  {
+    id: 'paris',
+    city: 'PARIS', country: 'France', subtitle: 'The Professional Experience',
+    emoji: '🗼',
+    nodeColor: '#E8A000',   // GOLD bubble
+    accentColor: '#240085',
+    year: '2023 & 2025',
+    pos: { x: 68, y: 42 },
+    citation: 'The Coty experience confirmed a passion I have had for a long time: skincare and beauty.',
+    sections: [
+      {
+        type: 'work',
+        title: 'Coty — Product Manager & Trade Marketing Assistant',
+        date: 'Juil.\n– Déc. 2025',
+        items: [
+          "Contributed to end-to-end launch plans for the Adidas brand, coordinating cross-functional teams across sales, supply chain, and marketing",
+          "Conducted sales, promotions, and competitive analyses (UNIFY, A3 Distrib), delivering actionable insights to support go-to-market decisions",
+          "Managed all stages of POS material development: from design brief to in-store implementation across national retail networks",
+          "Presented brand innovations to Reworld Media journalists"
+        ]
+      },
+      {
+        type: 'work',
+        title: 'Air Liquide — Supplier Data Analyst',
+        date: 'Mai\n– Juil. 2023',
+        items: [
+          "Monitored and tracked CSR performance evaluations for 50+ suppliers via the EcoVadis platform",
+          "Designed a unified supplier data matrix, consolidating fragmented datasets"
+        ]
+      },
+      {
+        type: 'skills',
+        title: 'Skills',
+        date: null,
+        tags: ['Data Analysis', 'UNIFY', 'A3 Distrib', 'eCos', 'Proactive', 'Deadline Management', 'Stakeholder Relationship Management']
+      }
+    ]
+  },
+  {
+    id: 'madrid',
+    city: 'MADRID', country: 'Spain', subtitle: 'The Marketing & Digital Excellence',
+    emoji: '⭐',
+    nodeColor: '#5B4FC8',
+    accentColor: '#E8A000',
+    year: '2026–2027',
+    pos: { x: 86, y: 58 },
+    isDashed: true,
+    citation: 'It will stretch my thinking, and equip me with the analytical and creative skills to turn my ambitions into reality.',
+    sections: [
+      {
+        type: 'upcoming',
+        title: 'ESCP Business School — MSc Marketing & Digital Media',
+        date: '2026–2027',
+        items: [
+          "MSc in Marketing & Digital Media — Madrid Campus",
+          "Specialisation track: Big Data & Analytics — Berlin",
+          "Creative marketing with advanced digital analytics in an international setting"
+        ]
+      }
+    ]
+  },
+  {
+    id: 'world',
+    city: '?', country: 'The World', subtitle: 'The Global Impact',
+    emoji: '🌍',
+    nodeColor: '#5B4FC8',
+    accentColor: '#E8A000',
+    year: 'Future',
+    pos: { x: 97, y: 50 },
+    isDashed: true,
+    citation: 'Working with people, not just alongside them.',
+    sections: [
+      {
+        type: 'upcoming',
+        title: 'Career Goal — Marketing Manager, Beauty & Personal Care',
+        date: null,
+        items: [
+          "Aspire to develop innovative and sustainable products within multidisciplinary and multicultural teams",
+          "Passionate about the beauty and personal care industry, with a growing interest in responsible product development",
+          "Eager to contribute to brands that place environmental impact and inclusivity at the heart of their strategy"
+        ]
+      }
+    ]
+  }
+];
+
+const languages = [
+  { lang: 'French',  pct: 100, label: 'Native' },
+  { lang: 'English', pct: 90,  label: 'Professional' },
+  { lang: 'Spanish', pct: 60,  label: 'Professional' },
+  { lang: 'Italian', pct: 15,  label: 'Beginner' },
+  { lang: 'Darija',  pct: 10,  label: 'Beginner' },
+];
+
+// category: 'interest' | 'sport' | 'quality'
+const interests = [
+  { label: 'Beauty & Cosmetics',                              cat: 'interest' },
+  { label: 'Weight Training',                                 cat: 'sport'    },
+  { label: 'Committed',                                       cat: 'quality'  },
+  { label: 'Curious',                                         cat: 'quality'  },
+  { label: 'Sustainability',                                  cat: 'interest' },
+  { label: 'Running',                                         cat: 'sport'    },
+  { label: 'HeForShe ESSEC',                                  cat: 'interest' },
+  { label: 'Organised',                                       cat: 'quality'  },
+  { label: 'Swimming',                                        cat: 'sport'    },
+  { label: 'Pilates & Yoga',                                  cat: 'sport'    },
+  { label: 'Dynamic',                                         cat: 'quality'  },
+  { label: 'Perseverant',                                     cat: 'quality'  },
+  { label: 'Italy · Spain · Thailand · Mexico · Malaysia · USA', cat: 'interest' },
+  { label: 'Artistic Gymnastics',                             cat: 'sport'    },
+  { label: 'Theater (5 yrs)',                                 cat: 'interest' },
+  { label: 'Reading',                                         cat: 'reading'  },
+];
+
+// Category colours
+const catStyle = {
+  interest: { bg: '#24008514', color: '#240085', border: '#24008530' },
+  sport:    { bg: '#05966918', color: '#05723A', border: '#05966930' },
+  quality:  { bg: '#D6318415', color: '#A01A60', border: '#D6318430' },
+  reading:  { bg: '#24008514', color: '#240085', border: '#24008530' },
+};
+
+// ═══════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════
+let activeIdx = 0;
+const $ = id => document.getElementById(id);
+
+// Section type colour config
+const typeMeta = {
+  education:   { bg: '#24008514', color: '#240085', label: 'Education'    },
+  work:        { bg: '#C8102E14', color: '#C8102E', label: 'Experience'   },
+  project:     { bg: '#7C3AED14', color: '#7C3AED', label: 'Project'      },
+  skills:      { bg: '#05966914', color: '#059669', label: 'Skills'       },
+  upcoming:    { bg: '#E8A00018', color: '#9A6800', label: 'UPCOMING ?'   },
+  association: { bg: '#D6318414', color: '#D63184', label: 'Associations' },
+};
+
+// ═══════════════════════════════════════════
+//  RENDER NODES
+// ═══════════════════════════════════════════
+function renderNodes() {
+  const container = $('cityNodes');
+  container.innerHTML = '';
+  stops.forEach((s, i) => {
+    const isActive = i === activeIdx;
+    const col = s.nodeColor;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'city-node' + (isActive ? ' active' : '');
+    wrap.style.cssText = `left:${s.pos.x}%; top:${s.pos.y}%;`;
+
+    // Ring
+    const ring = document.createElement('div');
+    ring.className = 'node-ring';
+    ring.style.cssText = `width:66px;height:66px;top:50%;left:50%;border-color:${col};`;
+    wrap.appendChild(ring);
+
+    // Dot
+    const dot = document.createElement('div');
+    dot.className = 'node-dot';
+    dot.innerHTML = s.emoji;
+    dot.style.cssText = `
+      border-color:${col};
+      border-style:${s.isDashed ? 'dashed' : 'solid'};
+      color:${col};
+      ${isActive ? `background:${col};color:white;box-shadow:0 0 22px ${col}55;` : ''}
+    `;
+
+    // Index badge
+    const badge = document.createElement('div');
+    badge.className = 'node-index';
+    badge.textContent = i + 1;
+    badge.style.background = s.accentColor === '#240085' ? '#240085' : s.accentColor;
+    dot.appendChild(badge);
+    wrap.appendChild(dot);
+
+    // Label
+    const lbl = document.createElement('div');
+    lbl.className = 'node-label';
+    lbl.innerHTML = `
+      <div class="node-city-name" style="color:${col}">${s.city}</div>
+      <div class="node-year">${s.year}</div>
+    `;
+    wrap.appendChild(lbl);
+
+    wrap.addEventListener('click', () => setActive(i));
+    wrap.addEventListener('mouseenter', () => {
+      if (i !== activeIdx) { dot.style.background = col; dot.style.color = 'white'; dot.style.transform = 'scale(1.15)'; }
+    });
+    wrap.addEventListener('mouseleave', () => {
+      if (i !== activeIdx) { dot.style.background = 'white'; dot.style.color = col; dot.style.transform = 'scale(1)'; }
+    });
+
+    container.appendChild(wrap);
+  });
+}
+
+// ═══════════════════════════════════════════
+//  RENDER TABS
+// ═══════════════════════════════════════════
+function renderTabs() {
+  const container = $('tabs');
+  container.innerHTML = '';
+  stops.forEach((s, i) => {
+    const col = s.nodeColor;
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn';
+    btn.innerHTML = `${s.emoji} ${s.city}`;
+    btn.style.cssText = `
+      border-color:${col};
+      border-style:${s.isDashed ? 'dashed' : 'solid'};
+      ${i === activeIdx
+        ? `background:${col};color:white;`
+        : `background:white;color:${col};${s.isDashed ? 'opacity:0.65;' : ''}`}
+    `;
+    btn.addEventListener('click', () => setActive(i));
+    container.appendChild(btn);
+  });
+}
+
+// ═══════════════════════════════════════════
+//  RENDER DETAIL
+// ═══════════════════════════════════════════
+function renderDetail() {
+  const s = stops[activeIdx];
+  const panel = $('detailPanel');
+  const col = s.nodeColor;
+
+  let sectionsHTML = '';
+
+  s.sections.forEach(sec => {
+    const meta = typeMeta[sec.type] || typeMeta.skills;
+
+    // Skip text content for skills only (keep tags), restore associations text
+    const isSkillsOnly = sec.type === 'skills';
+
+    let contentHTML = '';
+
+    if (!isSkillsOnly && sec.items) {
+      const itemsHTML = sec.items.map(item => `
+        <li>
+          <span class="bullet" style="color:${meta.color}">▸</span>
+          <span${s.isDashed ? ' style="font-style:italic"' : ''}>${item}</span>
+        </li>
+      `).join('');
+      contentHTML += `<ul class="section-items">${itemsHTML}</ul>`;
+    }
+
+    if (sec.tags) {
+      const tagsHTML = sec.tags.map(tag => `
+        <span class="tag" style="background:${meta.color}12;color:${meta.color};border-color:${meta.color}30">${tag}</span>
+      `).join('');
+      contentHTML += `<div class="section-tags">${tagsHTML}</div>`;
+    }
+
+    if (sec.type === 'upcoming' && s.id === 'madrid') {
+      contentHTML += `<div class="upcoming-banner">✦ MSC MARKETING &amp; DIGITAL MEDIA — ESCP MADRID ✦</div>`;
+    }
+
+    // Date bubble (right side) — upcoming sections get special label
+    const bubbleDate = sec.type === 'upcoming'
+      ? null
+      : sec.date;
+    const dateBubble = bubbleDate
+      ? `<div class="date-bubble-col">
+           <div class="date-bubble" style="background:${meta.color}12;color:${meta.color};border-color:${meta.color}30">${bubbleDate.replace(/\n/g,'<br>')}</div>
+         </div>`
+      : `<div class="date-bubble-col"></div>`;
+
+    sectionsHTML += `
+      <div class="section-block">
+        <div class="section-content">
+          <div class="section-header">
+            <span class="section-type-badge" style="background:${meta.bg};color:${meta.color}">${meta.label}</span>
+            ${(sec.type !== 'skills' && sec.type !== 'association') ? `<span class="section-title">${sec.title}</span>` : ''}
+            ${sec.badge ? `<span class="section-badge">${sec.badge}</span>` : ''}
+          </div>
+          ${contentHTML}
+        </div>
+        ${dateBubble}
+      </div>
+    `;
+  });
+
+  const headerBg = s.isDashed
+    ? 'linear-gradient(135deg, #E8E5F8, #F0EEF8)'
+    : `linear-gradient(135deg, ${col}, ${col}DD)`;
+  const headerColor = s.isDashed ? '#5B4FC8' : 'white';
+  const citBorder = s.isDashed ? '#5B4FC8' : 'rgba(255,255,255,0.5)';
+  const citBg = s.isDashed ? 'rgba(91,79,200,0.07)' : 'rgba(255,255,255,0.15)';
+
+  panel.innerHTML = `
+    <div class="detail-card">
+      <div class="detail-header" style="background:${headerBg}">
+        <div class="detail-header-left">
+          <span class="detail-emoji">${s.emoji}</span>
+          <div>
+            <div class="detail-city" style="color:${headerColor}">${s.city}</div>
+            <div class="detail-subtitle" style="color:${headerColor}">${s.country} · ${s.subtitle}</div>
+          </div>
+          <div class="detail-year" style="color:${headerColor}">${s.year}</div>
+        </div>
+        <div class="detail-citation" style="color:${headerColor};border-color:${citBorder};background:${citBg}">
+          « ${s.citation} »
+        </div>
+      </div>
+      <div class="detail-body">${sectionsHTML}</div>
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════════
+//  RENDER SIDEBAR
+// ═══════════════════════════════════════════
+function renderSidebar() {
+  // Languages — all in navy blue tones, same colour regardless of level
+  $('langBars').innerHTML = languages.map(l => `
+    <div class="lang-row">
+      <div class="lang-meta">
+        <span class="lang-name">${l.lang}</span>
+        <span class="lang-level">${l.label}</span>
+      </div>
+      <div class="lang-bar-bg">
+        <div class="lang-bar-fill" data-pct="${l.pct}" style="width:0%;background:var(--navy)"></div>
+      </div>
+    </div>
+  `).join('');
+
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.lang-bar-fill').forEach(b => { b.style.width = b.dataset.pct + '%'; });
+  });
+
+  // Interests & Qualities — 3 colour categories
+  $('interestTags').innerHTML = interests.map(it => {
+    const st = catStyle[it.cat];
+    return `<span class="interest-tag" style="background:${st.bg};color:${st.color};border-color:${st.border}">${it.label}</span>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════
+//  SET ACTIVE & INIT
+// ════════════════════════════
+function setActive(idx) {
+  activeIdx = idx;
+  renderNodes();
+  renderTabs();
+  renderDetail();
+}
+
+function init() {
+  renderNodes();
+  renderTabs();
+  renderDetail();
+  renderSidebar();
+}
+
+init();
+</script>
+</body>
+</html>
